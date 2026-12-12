@@ -1,0 +1,249 @@
+/* Core CSS Design System for Teerth Yatra India */
+:root {
+  /* Color Palette representing the 3 Holy Cities */
+  --saffron-50: #fff8f0;
+  --saffron-100: #ffeedb;
+  --saffron-500: #e06000;
+  --saffron-600: #ff7300;
+  --saffron-700: #cc4e00;
+  
+  --kashi-50: #fcf1f1;
+  --kashi-500: #7a1c1c;
+  --kashi-600: #9c2424;
+  --kashi-700: #591212;
+
+  --prayagraj-50: #f0f7f7;
+  --prayagraj-500: #0e6b6e;
+  --prayagraj-600: #128a8e;
+  --prayagraj-700: #0a4f51;
+
+  /* Neutral Premium Themes */
+  --bg-dark: #120e0a;
+  --bg-light: #fdfbf7;
+  --text-dark: #2c2520;
+  --text-light: #fcfcfc;
+  --text-muted: #756a60;
+  --border-color: #e6dfd5;
+  --shadow-premium: 0 10px 30px rgba(139, 92, 26, 0.08);
+  --shadow-premium-dark: 0 15px 40px rgba(0, 0, 0, 0.4);
+  
+  --font-serif: 'Cinzel', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Montserrat', 'Inter', system-ui, sans-serif;
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, .brand-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-light);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--saffron-500);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--saffron-600);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGold {
+  0% { box-shadow: 0 0 0 0 rgba(224, 96, 0, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(224, 96, 0, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(224, 96, 0, 0); }
+}
+
+.animate-fade {
+  animation: fadeIn 0.6s ease forwards;
+}
+
+/* Navigation, Buttons and Common Classes */
+.btn-saffron {
+  background: linear-gradient(135deg, var(--saffron-500), var(--saffron-600));
+  color: white;
+  border: none;
+  padding: 0.8rem 1.8rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(224, 96, 0, 0.2);
+  transition: var(--transition-smooth);
+}
+.btn-saffron:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(224, 96, 0, 0.35);
+}
+
+.btn-kashi {
+  background: linear-gradient(135deg, var(--kashi-500), var(--kashi-600));
+  color: white;
+  border: none;
+  padding: 0.8rem 1.8rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(122, 28, 28, 0.2);
+  transition: var(--transition-smooth);
+}
+.btn-kashi:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(122, 28, 28, 0.35);
+}
+
+.btn-prayagraj {
+  background: linear-gradient(135deg, var(--prayagraj-500), var(--prayagraj-600));
+  color: white;
+  border: none;
+  padding: 0.8rem 1.8rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(14, 107, 110, 0.2);
+  transition: var(--transition-smooth);
+}
+.btn-prayagraj:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(14, 107, 110, 0.35);
+}
+
+.card-premium {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-premium);
+  transition: var(--transition-smooth);
+}
+.card-premium:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(139, 92, 26, 0.12);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* Badge colors for booking, approvals and statuses */
+.status-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.status-pending { background-color: #fef3c7; color: #d97706; }
+.status-approved { background-color: #d1fae5; color: #059669; }
+.status-rejected { background-color: #fee2e2; color: #dc2626; }
+
+/* Input highlighting animations when typing */
+input:focus, select:focus, textarea:focus {
+  border-color: var(--saffron-500) !important;
+  box-shadow: 0 0 10px rgba(224, 96, 0, 0.5) !important;
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  color: #120e0a !important;
+}
+
+input, select, textarea {
+  transition: var(--transition-smooth);
+}
+
+/* Mobile Responsive Utility Styles for Android & iOS Phones */
+@media (max-width: 768px) {
+  /* Flex wrap modifications */
+  div[style*="display: 'flex'"], 
+  div[style*="display: flex"],
+  aside[style*="display: flex"],
+  header[style*="display: flex"],
+  section[style*="display: flex"] {
+    flex-direction: column !important;
+    gap: 1.5rem !important;
+  }
+  
+  /* Flex direction row wraps */
+  .flex-row-mobile-wrap {
+    flex-direction: column !important;
+    gap: 1.5rem !important;
+  }
+
+  /* Grid adaptations to single column layout */
+  div[style*="grid-template-columns"],
+  div[style*="gridTemplateColumns"] {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+
+  /* Sidebar Layout adjustment inside Admin Workspace */
+  aside[style*="width: '240px'"],
+  aside[style*="width: 240px"] {
+    width: 100% !important;
+    padding: 1rem !important;
+  }
+
+  main[style*="padding: '2.5rem'"],
+  main[style*="padding: 2.5rem"] {
+    padding: 1rem !important;
+  }
+
+  /* Navigation adjustments */
+  nav[style*="display: 'flex'"],
+  nav[style*="display: flex"] {
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    white-space: nowrap !important;
+    padding-bottom: 0.5rem !important;
+    gap: 0.5rem !important;
+  }
+  
+  /* Adjust large heading size on mobile displays */
+  h1[style*="font-size: '3.5rem'"],
+  h1[style*="fontSize: '3.5rem'"] {
+    font-size: 2rem !important;
+  }
+  
+  h2[style*="font-size: '2.5rem'"],
+  h2[style*="fontSize: '2.5rem'"] {
+    font-size: 1.8rem !important;
+  }
+  
+  /* Image height limits */
+  div[style*="height: '350px'"],
+  div[style*="height: 350px"] {
+    height: 220px !important;
+  }
+}
+
